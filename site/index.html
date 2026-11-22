@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Maze Labs</title>
-<meta name="description" content="Self-hosted tools for homelabs and small networks: IP address management, DNS filtering, container registries, Argo CD on your phone and Intel AMT out-of-band access.">
+<meta name="description" content="Self-hosted tools for homelabs and small networks: IP address management, DNS filtering, container registries, Argo CD and Kubernetes on your phone, and Intel AMT out-of-band access.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Maze Labs">
 <meta property="og:description" content="Self-hosted tools for homelabs, from two people who run one.">
@@ -60,6 +60,7 @@
             <div class="vrow" role="row" data-repo="MazeDNS"><a role="cell" href="#mazedns">mazedns/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
             <div class="vrow" role="row" data-repo="MazeRegistryUI"><a role="cell" href="#mazeregistryui">mazeregistryui/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
             <div class="vrow" role="row" data-repo="IPMaze"><a role="cell" href="#ipmaze">ipmaze/</a><span role="cell" class="ver soon">soon</span><span role="cell" class="when">private for now</span></div>
+            <div class="vrow" role="row" data-repo="MazeKC"><a role="cell" href="#mazekc">mazekc/</a><span role="cell" class="ver soon">soon</span><span role="cell" class="when">private for now</span></div>
             <div class="vrow" role="row" data-repo="MazeAMT"><a role="cell" href="#mazeamt">mazeamt/</a><span role="cell" class="ver soon">soon</span><span role="cell" class="when">private for now</span></div>
           </div>
         </div>
@@ -77,7 +78,7 @@
   <section id="projects">
     <div class="sec-head">
       <h2>projects</h2>
-      <p>3 available · 2 coming soon</p>
+      <p>3 available · 3 coming soon</p>
     </div>
 
     <div class="split">
@@ -88,6 +89,7 @@
           <li><a href="#mazedns"><img width="22" height="22" src="img/logo-mazedns.svg" alt=""><span class="n">mazedns/</span><span class="dot ok" title="available">●</span></a></li>
           <li><a href="#mazeregistryui"><img width="22" height="22" src="img/logo-mazeregistryui.svg" alt=""><span class="n">mazeregistryui/</span><span class="dot ok" title="available">●</span></a></li>
           <li><a href="#mazecd"><img width="22" height="22" src="img/logo-mazecd.svg" alt=""><span class="n">mazecd/</span><span class="dot ok" title="available">●</span></a></li>
+          <li><a href="#mazekc"><img width="22" height="22" src="img/logo-mazekc.svg" alt=""><span class="n">mazekc/</span><span class="dot soon" title="coming soon">●</span></a></li>
           <li><a href="#mazeamt"><img width="22" height="22" src="img/logo-mazeamt.svg" alt=""><span class="n">mazeamt/</span><span class="dot soon" title="coming soon">●</span></a></li>
         </ul>
         <div class="tree-legend"><span><span class="ok">●</span> available</span><span><span class="soon">●</span> coming soon</span></div>
@@ -167,8 +169,22 @@
           <div class="shot"><img class="when-light" width="1280" height="800" src="img/mazecd-light.png" alt="MazeCD on three phones: application list, resource tree and diff from Git" loading="lazy"><img class="when-dark" width="1280" height="800" src="img/mazecd-dark.png" alt="MazeCD on three phones: application list, resource tree and diff from Git" loading="lazy"></div>
         </article>
 
+        <article class="row" id="mazekc">
+          <div class="meta"><span>05 · ~/amaze-labs/<b>mazekc</b></span><span class="status soon">● coming soon</span></div>
+          <h3><img class="logo" width="34" height="34" src="img/logo-mazekc.svg" alt="">MazeKC</h3>
+          <p class="pitch">A mobile-first PWA that watches all your Kubernetes clusters from one screen, read-only by design.</p>
+          <ul class="points">
+            <li>Every cluster in one list, worst first</li>
+            <li>Every pod as a square, by node or namespace</li>
+            <li>Any resource, CRDs too: YAML, events, logs</li>
+            <li>Kubeconfigs and Secret values stay on the server</li>
+          </ul>
+          <div class="links"><span class="none">// source not public yet</span></div>
+          <div class="shot"><img class="when-light" width="1280" height="800" src="img/mazekc-light.png" alt="MazeKC on three phones: the clusters worst first, every pod as a square grouped by node, and a pod killed for running out of memory" loading="lazy"><img class="when-dark" width="1280" height="800" src="img/mazekc-dark.png" alt="MazeKC on three phones: the clusters worst first, every pod as a square grouped by node, and a pod killed for running out of memory" loading="lazy"></div>
+        </article>
+
         <article class="row" id="mazeamt">
-          <div class="meta"><span>05 · ~/amaze-labs/<b>mazeamt</b></span><span class="status soon">● coming soon</span></div>
+          <div class="meta"><span>06 ·~/amaze-labs/<b>mazeamt</b></span><span class="status soon">● coming soon</span></div>
           <h3><img class="logo" width="34" height="34" src="img/logo-mazeamt.svg" alt="">MazeAMT</h3>
           <p class="pitch">A web UI for out-of-band management of Intel AMT (vPro) PCs, remote desktop included.</p>
           <ul class="points">
