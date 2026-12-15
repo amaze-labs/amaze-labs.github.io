@@ -263,6 +263,22 @@ h2::before { content: "## "; color: var(--accent); }
 .principles li + li { border-left: 1px solid var(--line); }
 .principles .mono { display: block; font-size: 12px; font-weight: 500; color: var(--accent); margin-bottom: 6px; }
 
+/* privacy notice: plain prose in a README-style window */
+.legal { padding-top: 24px; margin-bottom: 56px; }
+.doc-body { padding: 40px; max-width: 48em; }
+.doc-body h3 { font-family: var(--f-mono); font-weight: 800; font-size: 34px; line-height: 1.12; letter-spacing: -0.045em; margin: 0 0 22px; text-wrap: balance; }
+.doc-body h3 span { color: var(--accent); }
+.doc-body h4 { font-family: var(--f-mono); font-weight: 700; font-size: 15px; letter-spacing: -0.02em; margin: 32px 0 8px; }
+.doc-body h4::before { content: "### "; color: var(--accent); }
+.doc-body p { font-size: 16px; color: var(--muted); margin: 0 0 12px; }
+.doc-body p:first-of-type { color: var(--ink); }
+.doc-body a { color: var(--accent); text-underline-offset: 3px; }
+.doc-body code { font-family: var(--f-mono); font-size: 0.86em; color: var(--ink); }
+/* details the owner still has to fill in: impossible to miss */
+.placeholder { font-family: var(--f-mono); font-size: 0.86em; font-weight: 500; color: var(--soon); border: 1px dashed currentColor; border-radius: 6px; padding: 1px 6px; }
+@media (max-width: 960px) { .doc-body { padding: 24px; } }
+@media (max-width: 520px) { .doc-body h3 { font-size: 28px; } }
+
 /* footer: the maze's way out, then one row of links */
 footer { padding-top: 16px; font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); }
 .exit-maze { display: block; width: 100%; height: 92px; }
@@ -271,7 +287,7 @@ footer { padding-top: 16px; font-family: var(--f-mono); font-size: 12.5px; color
 .foot-row .mark svg { width: 24px; height: 24px; }
 .foot-nav { display: flex; gap: 20px; flex-wrap: wrap; }
 .foot-row a { text-decoration: none; }
-.foot-nav a:hover { color: var(--ink); }
+.foot-nav a:hover, .foot-nav a[aria-current] { color: var(--ink); }
 .foot-end { margin-left: auto; display: flex; gap: 20px; }
 .foot-end a { color: var(--accent); }
 @media (max-width: 720px) { .foot-end { margin-left: 0; width: 100%; justify-content: space-between; } }

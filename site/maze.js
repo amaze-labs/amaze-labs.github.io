@@ -213,7 +213,8 @@
     g.globalAlpha = 1;
   }
 
-  function drawAll() { drawBg(); setupHero(); drawHero(); setupExit(); drawExit(); }
+  // the privacy page has the background and the footer strip but no hero maze
+  function drawAll() { if (bg) drawBg(); if (canvas) { setupHero(); drawHero(); } setupExit(); drawExit(); }
   drawAll();
   // the route walks through the strip once, the first time the footer comes into view
   if (exitCv) {
@@ -234,7 +235,7 @@
       io.observe(exitCv);
     }
   }
-  if (!reduce) {
+  if (!reduce && canvas) {
     const SPEED = 24;  // cells per second, constant: no easing
     let prev = performance.now();
     (function tick(t) {
