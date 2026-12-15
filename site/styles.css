@@ -275,7 +275,6 @@ h2::before { content: "## "; color: var(--accent); }
 .doc-body a { color: var(--accent); text-underline-offset: 3px; }
 .doc-body code { font-family: var(--f-mono); font-size: 0.86em; color: var(--ink); }
 /* details the owner still has to fill in: impossible to miss */
-.placeholder { font-family: var(--f-mono); font-size: 0.86em; font-weight: 500; color: var(--soon); border: 1px dashed currentColor; border-radius: 6px; padding: 1px 6px; }
 @media (max-width: 960px) { .doc-body { padding: 24px; } }
 @media (max-width: 520px) { .doc-body h3 { font-size: 28px; } }
 
