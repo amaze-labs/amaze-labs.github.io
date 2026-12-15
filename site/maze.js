@@ -312,28 +312,21 @@
     document.documentElement.classList.add('reveal-on');
   }
 
-  /* ---------- `amaze versions`: latest release of each repo, live from GitHub ---------- */
-  // Unauthenticated API: 60 requests per hour per IP, so answers are cached for 10 minutes.
-  // A private repo (or one with no release yet) answers 404 and keeps its "soon" row.
+  /* ---------- `amaze versions`: latest release of each repo, looked up at deploy time ---------- */
+  // pages.yml asks GitHub for each repo's latest release when the site is published and writes
+  // versions.json next to this page, so a visitor's browser only ever talks to this site.
+  // A repo missing from the file (private, or no release yet) keeps its static row; no file, all of them.
+  try { localStorage.removeItem('amaze-versions'); } catch (e) {}  // the cache older versions of this page kept
   const versions = document.querySelector('.versions');
   if (versions) (async () => {
     const rows = [...versions.querySelectorAll('.vrow[data-repo]')];
-    const KEY = 'amaze-versions', TTL = 10 * 60 * 1000;
-    let data = null;
-    try { const c = JSON.parse(localStorage.getItem(KEY)); if (c && Date.now() - c.t < TTL) data = c.data; } catch (e) {}
-    if (!data) {
-      const got = await Promise.allSettled(rows.map(r =>
-        fetch('https://api.github.com/repos/amaze-labs/' + r.dataset.repo + '/releases/latest',
-              { headers: { Accept: 'application/vnd.github+json' } })
-          .then(res => res.ok ? res.json() : null)));
-      if (got.every(g => g.status === 'rejected')) return;  // offline or blocked: keep the static rows
-      data = {};
-      got.forEach((g, i) => {
-        const rel = g.status === 'fulfilled' && g.value;
-        if (rel && rel.tag_name) data[rows[i].dataset.repo] = { tag: rel.tag_name.replace(/^v/, ''), at: rel.published_at };
-      });
-      try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), data })); } catch (e) {}
-    }
+    let data;
+    try {
+      const res = await fetch('versions.json');
+      if (!res.ok) return;
+      data = await res.json();
+    } catch (e) { return; }  // offline, or not JSON: keep the static rows
+    if (!data || typeof data !== 'object') return;
     const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
     const DAY = 864e5;
     const ago = at => {
@@ -346,7 +339,7 @@
     let any = false;
     rows.forEach(r => {
       const rel = data[r.dataset.repo];
-      if (!rel) return;
+      if (!rel || typeof rel.tag !== 'string' || isNaN(Date.parse(rel.at))) return;
       any = true;
       const ver = r.querySelector('.ver'), when = r.querySelector('.when');
       ver.textContent = rel.tag;
