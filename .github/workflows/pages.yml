@@ -23,6 +23,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # The latest release of each project in the hero, looked up here once per deploy instead of
+      # from every visitor's browser. The repos are the data-repo rows of index.html. With this
+      # workflow's token a private repo answers 404, like one with no release yet, and stays out
+      # of the file. A failed lookup never fails the deploy: the file holds what came back, at
+      # worst {}, and the page keeps its static rows for anything missing.
+      - name: Latest releases
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          out=site/versions.json tmp="$RUNNER_TEMP/versions.json"
+          echo '{}' > "$out"
+          for repo in $(grep -o 'data-repo="[^"]*"' site/index.html | cut -d'"' -f2); do
+            if ! rel=$(gh api "repos/amaze-labs/$repo/releases/latest" 2>/dev/null); then
+              echo "$repo: no public release"; continue
+            fi
+            if printf '%s' "$rel" | jq -e --arg repo "$repo" --slurpfile all "$out" \
+                 'select(.tag_name and .published_at)
+                  | $all[0] + {($repo): {tag: (.tag_name | sub("^v"; "")), at: .published_at}}' > "$tmp"; then
+              mv "$tmp" "$out"; echo "$repo: $(jq -r --arg repo "$repo" '.[$repo].tag' "$out")"
+            else
+              echo "$repo: unexpected answer, skipped"
+            fi
+          done
+          cat "$out"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
