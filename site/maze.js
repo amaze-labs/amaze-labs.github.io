@@ -350,7 +350,8 @@
       any = true;
       const ver = r.querySelector('.ver'), when = r.querySelector('.when');
       ver.textContent = rel.tag;
-      ver.className = 'ver' + (Date.now() - new Date(rel.at) < 7 * DAY ? ' new' : '');
+      // an early project keeps its warning colour, whatever its release
+      ver.className = 'ver' + (r.dataset.stage === 'early' ? ' early' : Date.now() - new Date(rel.at) < 7 * DAY ? ' new' : '');
       when.textContent = ago(rel.at);
       when.title = new Date(rel.at).toLocaleString();
       r.dataset.at = rel.at;

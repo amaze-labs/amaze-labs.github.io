@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Maze Labs</title>
-<meta name="description" content="Self-hosted tools for homelabs and small networks: IP address management, DNS filtering, container registries, Argo CD and Kubernetes on your phone, and Intel AMT out-of-band access.">
+<meta name="description" content="Self-hosted tools for homelabs and small networks: IP address management, DNS filtering, container registries, Argo CD and Kubernetes on your phone, alerts handled by an AI agent you approve, and Intel AMT out-of-band access.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Maze Labs">
 <meta property="og:description" content="Self-hosted tools for homelabs, from two people who run one.">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@87.5,400;87.5,500;87.5,700;87.5,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=foot2">
+<link rel="stylesheet" href="styles.css?v=alert1">
 <script>
   // Before first paint, so a stored choice never flashes the other theme.
   try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -60,6 +60,7 @@
             <div class="vrow" role="row" data-repo="MazeDNS"><a role="cell" href="#mazedns">mazedns/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
             <div class="vrow" role="row" data-repo="MazeRegistryUI"><a role="cell" href="#mazeregistryui">mazeregistryui/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
             <div class="vrow" role="row" data-repo="MazeKC"><a role="cell" href="#mazekc">mazekc/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
+            <div class="vrow" role="row" data-repo="MazeAlert" data-stage="early" title="not production ready"><a role="cell" href="#mazealert">mazealert/</a><span role="cell" class="ver early">early</span><span role="cell" class="when">not production ready</span></div>
             <div class="vrow" role="row" data-repo="IPMaze"><a role="cell" href="#ipmaze">ipmaze/</a><span role="cell" class="ver soon">soon</span><span role="cell" class="when">private for now</span></div>
             <div class="vrow" role="row" data-repo="MazeAMT"><a role="cell" href="#mazeamt">mazeamt/</a><span role="cell" class="ver soon">soon</span><span role="cell" class="when">private for now</span></div>
           </div>
@@ -78,7 +79,7 @@
   <section id="projects">
     <div class="sec-head">
       <h2>projects</h2>
-      <p>4 available · 2 coming soon</p>
+      <p>4 available · 1 not production ready · 2 coming soon</p>
     </div>
 
     <div class="split">
@@ -90,9 +91,10 @@
           <li><a href="#mazeregistryui"><img width="22" height="22" src="img/logo-mazeregistryui.svg" alt=""><span class="n">mazeregistryui/</span><span class="dot ok" title="available">●</span></a></li>
           <li><a href="#mazecd"><img width="22" height="22" src="img/logo-mazecd.svg" alt=""><span class="n">mazecd/</span><span class="dot ok" title="available">●</span></a></li>
           <li><a href="#mazekc"><img width="22" height="22" src="img/logo-mazekc.svg" alt=""><span class="n">mazekc/</span><span class="dot ok" title="available">●</span></a></li>
+          <li><a href="#mazealert"><img width="22" height="22" src="img/logo-mazealert.svg" alt=""><span class="n">mazealert/</span><span class="dot early" title="not production ready">●</span></a></li>
           <li><a href="#mazeamt"><img width="22" height="22" src="img/logo-mazeamt.svg" alt=""><span class="n">mazeamt/</span><span class="dot soon" title="coming soon">●</span></a></li>
         </ul>
-        <div class="tree-legend"><span><span class="ok">●</span> available</span><span><span class="soon">●</span> coming soon</span></div>
+        <div class="tree-legend"><span><span class="ok">●</span> available</span><span><span class="early">●</span> not production ready</span><span><span class="soon">●</span> coming soon</span></div>
       </nav>
 
       <div class="rows">
@@ -183,8 +185,22 @@
           <div class="shot"><img class="when-light" width="1280" height="800" src="img/mazekc-light.png" alt="MazeKC on three phones: the clusters worst first, every pod as a square grouped by node, and a pod killed for running out of memory" loading="lazy"><img class="when-dark" width="1280" height="800" src="img/mazekc-dark.png" alt="MazeKC on three phones: the clusters worst first, every pod as a square grouped by node, and a pod killed for running out of memory" loading="lazy"></div>
         </article>
 
+        <article class="row" id="mazealert">
+          <div class="meta"><span>06 · ~/amaze-labs/<b>mazealert</b></span><span class="status early">● not production ready</span></div>
+          <h3><img class="logo" width="34" height="34" src="img/logo-mazealert.svg" alt="">MazeAlert</h3>
+          <p class="pitch">An alert manager with an on-call agent: Claude Code investigates each alert and proposes a fix, you approve it from your phone.</p>
+          <ul class="points">
+            <li>Grafana, Alertmanager and Healthchecks webhooks, grouped into incidents</li>
+            <li>The agent investigates read-only, then proposes a plan</li>
+            <li>Nothing runs until you approve it with a passkey</li>
+            <li>Every command it runs is in the incident's timeline</li>
+          </ul>
+          <div class="links"><a class="btn primary" href="https://github.com/amaze-labs/MazeAlert#quick-start" target="_blank" rel="noopener">get started</a><a class="btn" href="https://github.com/amaze-labs/MazeAlert" target="_blank" rel="noopener">github</a></div>
+          <div class="shot"><img class="when-light" width="1280" height="800" src="img/mazealert-light.png" alt="MazeAlert: the inbox next to an incident, with the agent's diagnosis, its three-step plan and Approve plan at the top" loading="lazy"><img class="when-dark" width="1280" height="800" src="img/mazealert-dark.png" alt="MazeAlert: the inbox next to an incident, with the agent's diagnosis, its three-step plan and Approve plan at the top" loading="lazy"></div>
+        </article>
+
         <article class="row" id="mazeamt">
-          <div class="meta"><span>06 ·~/amaze-labs/<b>mazeamt</b></span><span class="status soon">● coming soon</span></div>
+          <div class="meta"><span>07 · ~/amaze-labs/<b>mazeamt</b></span><span class="status soon">● coming soon</span></div>
           <h3><img class="logo" width="34" height="34" src="img/logo-mazeamt.svg" alt="">MazeAMT</h3>
           <p class="pitch">A web UI for out-of-band management of Intel AMT (vPro) PCs, remote desktop included.</p>
           <ul class="points">
@@ -264,6 +280,6 @@
     </div>
   </footer>
 </div>
-<script src="maze.js?v=foot2"></script>
+<script src="maze.js?v=alert1"></script>
 </body>
 </html>
