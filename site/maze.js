@@ -354,11 +354,8 @@
       ver.className = 'ver' + (r.dataset.stage === 'early' ? ' early' : Date.now() - new Date(rel.at) < 7 * DAY ? ' new' : '');
       when.textContent = ago(rel.at);
       when.title = new Date(rel.at).toLocaleString();
-      r.dataset.at = rel.at;
     });
     if (!any) return;
-    // newest release first; projects without a public release stay at the bottom, in page order
-    rows.sort((a, b) => (b.dataset.at || '').localeCompare(a.dataset.at || '')).forEach(r => versions.appendChild(r));
     const live = document.querySelector('.term .live');
     if (live) live.hidden = false;
   })();

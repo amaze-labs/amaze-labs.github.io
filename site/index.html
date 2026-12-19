@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@87.5,400;87.5,500;87.5,700;87.5,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=alert1">
+<link rel="stylesheet" href="styles.css?v=order1">
 <script>
   // Before first paint, so a stored choice never flashes the other theme.
   try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -53,15 +53,15 @@
         <div class="win-bar"><span class="path">~/<b>amaze-labs</b></span><span class="live" hidden>live</span></div>
         <div class="term-body">
           <!-- Static fallback: project and status. maze.js fills in each public repo's
-               latest release from the GitHub API and sorts by release date. -->
+               latest release from the GitHub API; the order is the projects' below. -->
           <div class="versions" role="table" aria-label="Projects and their latest release">
             <div class="vrow vhead" role="row"><span role="columnheader">project</span><span role="columnheader">latest</span><span role="columnheader">released</span></div>
-            <div class="vrow" role="row" data-repo="MazeCD"><a role="cell" href="#mazecd">mazecd/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
+            <div class="vrow" role="row" data-repo="IPMaze"><a role="cell" href="#ipmaze">ipmaze/</a><span role="cell" class="ver soon">soon</span><span role="cell" class="when">private for now</span></div>
             <div class="vrow" role="row" data-repo="MazeDNS"><a role="cell" href="#mazedns">mazedns/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
             <div class="vrow" role="row" data-repo="MazeRegistryUI"><a role="cell" href="#mazeregistryui">mazeregistryui/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
+            <div class="vrow" role="row" data-repo="MazeCD"><a role="cell" href="#mazecd">mazecd/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
             <div class="vrow" role="row" data-repo="MazeKC"><a role="cell" href="#mazekc">mazekc/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
             <div class="vrow" role="row" data-repo="MazeAlert" data-stage="early" title="not production ready"><a role="cell" href="#mazealert">mazealert/</a><span role="cell" class="ver early">early</span><span role="cell" class="when">not production ready</span></div>
-            <div class="vrow" role="row" data-repo="IPMaze"><a role="cell" href="#ipmaze">ipmaze/</a><span role="cell" class="ver soon">soon</span><span role="cell" class="when">private for now</span></div>
             <div class="vrow" role="row" data-repo="MazeAMT"><a role="cell" href="#mazeamt">mazeamt/</a><span role="cell" class="ver soon">soon</span><span role="cell" class="when">private for now</span></div>
           </div>
         </div>
@@ -280,6 +280,6 @@
     </div>
   </footer>
 </div>
-<script src="maze.js?v=alert1"></script>
+<script src="maze.js?v=order1"></script>
 </body>
 </html>
