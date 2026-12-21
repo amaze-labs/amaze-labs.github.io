@@ -315,22 +315,27 @@
   /* ---------- `amaze versions`: latest release of each repo, live from GitHub ---------- */
   // Unauthenticated API: 60 requests per hour per IP, so answers are cached for 10 minutes.
   // A private repo (or one with no release yet) answers 404 and keeps its "soon" row.
+  // Any other failure (rate limit, offline) keeps the last release seen for that repo,
+  // however old: a shared IP that ran out of requests must not blank the list.
   const versions = document.querySelector('.versions');
   if (versions) (async () => {
     const rows = [...versions.querySelectorAll('.vrow[data-repo]')];
     const KEY = 'amaze-versions', TTL = 10 * 60 * 1000;
-    let data = null;
-    try { const c = JSON.parse(localStorage.getItem(KEY)); if (c && Date.now() - c.t < TTL) data = c.data; } catch (e) {}
+    let cached = null, data = null, fresh = true;  // fresh: the list is GitHub's answer, not a leftover
+    try { cached = JSON.parse(localStorage.getItem(KEY)); if (cached && Date.now() - cached.t < TTL) data = cached.data; } catch (e) {}
+    const stale = (cached && cached.data) || {};
     if (!data) {
       const got = await Promise.allSettled(rows.map(r =>
         fetch('https://api.github.com/repos/amaze-labs/' + r.dataset.repo + '/releases/latest',
               { headers: { Accept: 'application/vnd.github+json' } })
-          .then(res => res.ok ? res.json() : null)));
-      if (got.every(g => g.status === 'rejected')) return;  // offline or blocked: keep the static rows
+          .then(res => res.ok ? res.json() : res.status === 404 ? null : Promise.reject(new Error(res.status)))));
+      fresh = got.some(g => g.status === 'fulfilled');
+      if (!fresh && !Object.keys(stale).length) return;  // nothing to show: keep the static rows
       data = {};
       got.forEach((g, i) => {
-        const rel = g.status === 'fulfilled' && g.value;
-        if (rel && rel.tag_name) data[rows[i].dataset.repo] = { tag: rel.tag_name.replace(/^v/, ''), at: rel.published_at };
+        const repo = rows[i].dataset.repo, rel = g.status === 'fulfilled' && g.value;
+        if (rel && rel.tag_name) data[repo] = { tag: rel.tag_name.replace(/^v/, ''), at: rel.published_at };
+        else if (g.status === 'rejected' && stale[repo]) data[repo] = stale[repo];
       });
       try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), data })); } catch (e) {}
     }
@@ -357,7 +362,7 @@
     });
     if (!any) return;
     const live = document.querySelector('.term .live');
-    if (live) live.hidden = false;
+    if (live && fresh) live.hidden = false;
   })();
 
   /* ---------- project tree: highlight the section being read ---------- */
