@@ -197,7 +197,7 @@ h2::before { content: "## "; color: var(--accent); }
 .flag-body > * { min-width: 0; }
 .flag .pitch { font-size: 17px; margin: 0; }
 /* two ways to run IPMaze: self-hosted, or hosted by us (SaaS) */
-.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; grid-column: 1 / -1; }
 .way { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); font-family: var(--f-mono); }
 .way.later { border-style: dashed; background: transparent; }
 .way h4 { display: flex; justify-content: space-between; align-items: center; margin: 0; font-size: 13px; font-weight: 700; }
@@ -292,6 +292,7 @@ footer { padding-top: 16px; font-family: var(--f-mono); font-size: 12.5px; color
   .row.flag h3 { font-size: 34px; }
   .principles { grid-template-columns: 1fr; }
   .ways { grid-template-columns: 1fr; }
+  .flag .points { order: 1; }
   .principles li + li { border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 520px) {
