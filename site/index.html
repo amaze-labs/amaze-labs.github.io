@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Maze Labs</title>
-<meta name="description" content="Self-hosted tools for homelabs and small networks: IP address management, DNS filtering, container registries, Argo CD and Kubernetes on your phone, alerts handled by an AI agent you approve, and Intel AMT out-of-band access.">
+<meta name="description" content="Self-hosted tools for homelabs and small networks: IP address management, DNS filtering, container registries, Argo CD and Kubernetes on your phone, alerts handled by an AI agent you approve, Intel AMT out-of-band access, and Wi-Fi with a certificate per device.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Maze Labs">
 <meta property="og:description" content="Self-hosted tools for homelabs, from two people who run one.">
@@ -63,6 +63,7 @@
             <div class="vrow" role="row" data-repo="MazeKC"><a role="cell" href="#mazekc">mazekc/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
             <div class="vrow" role="row" data-repo="MazeAlert"><a role="cell" href="#mazealert">mazealert/</a><span role="cell" class="ver soon">soon</span><span role="cell" class="when">private for now</span></div>
             <div class="vrow" role="row" data-repo="MazeAMT"><a role="cell" href="#mazeamt">mazeamt/</a><span role="cell" class="ver soon">soon</span><span role="cell" class="when">private for now</span></div>
+            <div class="vrow" role="row" data-repo="MazeID"><a role="cell" href="#mazeid">mazeid/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
           </div>
         </div>
       </div>
@@ -79,7 +80,7 @@
   <section id="projects">
     <div class="sec-head">
       <h2>projects</h2>
-      <p>5 available · 2 coming soon</p>
+      <p>6 available · 2 coming soon</p>
     </div>
 
     <div class="split">
@@ -93,6 +94,7 @@
           <li><a href="#mazekc"><img width="22" height="22" src="img/logo-mazekc.svg" alt=""><span class="n">mazekc/</span><span class="dot ok" title="available">●</span></a></li>
           <li><a href="#mazealert"><img width="22" height="22" src="img/logo-mazealert.svg" alt=""><span class="n">mazealert/</span><span class="dot soon" title="coming soon">●</span></a></li>
           <li><a href="#mazeamt"><img width="22" height="22" src="img/logo-mazeamt.svg" alt=""><span class="n">mazeamt/</span><span class="dot soon" title="coming soon">●</span></a></li>
+          <li><a href="#mazeid"><img width="22" height="22" src="img/logo-mazeid.svg" alt=""><span class="n">mazeid/</span><span class="dot ok" title="available">●</span></a></li>
         </ul>
         <div class="tree-legend"><span><span class="ok">●</span> available</span><span><span class="soon">●</span> coming soon</span></div>
       </nav>
@@ -211,6 +213,20 @@
           </ul>
           <div class="links"><span class="none">// source not public yet</span></div>
           <div class="shot"><img class="when-light" width="1280" height="800" src="img/mazeamt-light.png" alt="MazeAMT fleet: every vPro machine as its asset label, with power state, host and AMT version" loading="lazy"><img class="when-dark" width="1280" height="800" src="img/mazeamt-dark.png" alt="MazeAMT fleet: every vPro machine as its asset label, with power state, host and AMT version" loading="lazy"></div>
+        </article>
+
+        <article class="row" id="mazeid">
+          <div class="meta"><span>08 · ~/amaze-labs/<b>mazeid</b></span><span class="status ok">● available</span></div>
+          <h3><img class="logo" width="34" height="34" src="img/logo-mazeid.svg" alt="">MazeID</h3>
+          <p class="pitch">A Wi-Fi access portal: every device joins with its own certificate instead of a shared password.</p>
+          <ul class="points">
+            <li>People sign in with authentik and add their own devices</li>
+            <li>FreeRADIUS checks the certificate with the portal on every join</li>
+            <li>VLAN and device limits come from authentik groups</li>
+            <li>Revoke one device without touching the others</li>
+          </ul>
+          <div class="links"><a class="btn primary" href="https://github.com/amaze-labs/MazeID#install" target="_blank" rel="noopener">get started</a><a class="btn" href="https://github.com/amaze-labs/MazeID" target="_blank" rel="noopener">github</a></div>
+          <div class="shot"><img class="when-light" width="1280" height="800" src="img/mazeid-light.png" alt="MazeID authentications: Wi-Fi sign-ins over the last 24 hours, with the success rate, a warning about a spike of rejections, and accepted and rejected sign-ins per hour" loading="lazy"><img class="when-dark" width="1280" height="800" src="img/mazeid-dark.png" alt="MazeID authentications: Wi-Fi sign-ins over the last 24 hours, with the success rate, a warning about a spike of rejections, and accepted and rejected sign-ins per hour" loading="lazy"></div>
         </article>
       </div>
     </div>
