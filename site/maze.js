@@ -365,6 +365,68 @@
     if (live && fresh) live.hidden = false;
   })();
 
+  /* ---------- GitHub stars: a count on each project's github button, and the projects' order ---------- */
+  // One request covers every public repo. The last counts seen are applied at once, however old,
+  // then refreshed when older than 10 minutes. With no answer and no cache the page stays as written.
+  (async () => {
+    const KEY = 'amaze-stars', TTL = 10 * 60 * 1000;
+    const projects = document.getElementById('projects');
+    const rowsBox = document.querySelector('.rows'), tree = document.querySelector('.tree-list');
+    const table = document.querySelector('.versions');
+    if (!projects || !rowsBox || !tree || !table) return;
+    const compact = new Intl.NumberFormat('en', { notation: 'compact' });
+
+    const count = stars => rowsBox.querySelectorAll('.row').forEach(row => {
+      const n = stars[row.id];
+      const link = [...row.querySelectorAll('a.btn')].find(a =>
+        a.href.toLowerCase() === 'https://github.com/amaze-labs/' + row.id);
+      if (!link || typeof n !== 'number') return;
+      let el = link.querySelector('.stars');
+      if (!el) {
+        el = document.createElement('span');
+        el.className = 'stars';
+        el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1z"/></svg><span></span>';
+        link.append(el);
+      }
+      el.lastElementChild.textContent = compact.format(n);
+      link.setAttribute('aria-label', row.querySelector('h3').textContent.trim() + ' on GitHub, ' + n + (n === 1 ? ' star' : ' stars'));
+    });
+
+    // Most stars first. The flagship keeps its place at the top, repos without a count (private)
+    // stay last, and ties keep the order written in the page.
+    const sort = stars => {
+      const by = key => (a, b) => (stars[key(b)] ?? -1) - (stars[key(a)] ?? -1);
+      const place = (box, items, key) => {
+        const sorted = [...items].sort(by(key));
+        if (sorted.some((el, i) => el !== items[i])) box.append(...sorted);
+      };
+      const hash = el => el.querySelector('a').getAttribute('href').slice(1);
+      const flag = rowsBox.querySelector('.row.flag').id;
+      place(table, [...table.querySelectorAll('.vrow[data-repo]')].filter(r => hash(r) !== flag), hash);
+      place(tree, [...tree.children].filter(li => hash(li) !== flag), hash);
+      place(rowsBox, [...rowsBox.querySelectorAll('.row:not(.flag)')], r => r.id);
+      rowsBox.querySelectorAll('.row .num').forEach((el, i) => { el.textContent = String(i + 2).padStart(2, '0'); });
+    };
+
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (cached && cached.data) {
+      count(cached.data); sort(cached.data);
+      if (Date.now() - cached.t < TTL) return;
+    }
+    try {
+      const res = await fetch('https://api.github.com/orgs/amaze-labs/repos?type=public&per_page=100',
+                              { headers: { Accept: 'application/vnd.github+json' } });
+      if (!res.ok) return;
+      const data = {};
+      (await res.json()).forEach(r => { data[r.name.toLowerCase()] = r.stargazers_count; });
+      try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), data })); } catch (e) {}
+      count(data);
+      // never move the projects under someone already reading them: the next visit sorts them
+      if (projects.getBoundingClientRect().top > innerHeight / 2) sort(data);
+    } catch (e) {}
+  })();
+
   /* ---------- project tree: highlight the section being read ---------- */
   const treeLinks = [...document.querySelectorAll('.tree-list a')];
   const targets = treeLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
@@ -372,7 +434,7 @@
     const visible = new Set();
     const mark = () => {
       // the first section, in page order, that crosses the reading band
-      const cur = targets.find(t => visible.has(t));
+      const cur = [...visible].sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
       if (!cur) return;
       treeLinks.forEach(a => {
         if (a.getAttribute('href') !== '#' + cur.id) { a.removeAttribute('aria-current'); return; }

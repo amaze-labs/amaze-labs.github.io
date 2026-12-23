@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@87.5,400;87.5,500;87.5,700;87.5,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=stale1">
+<link rel="stylesheet" href="styles.css?v=stars1">
 <script>
   // Before first paint, so a stored choice never flashes the other theme.
   try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -53,15 +53,16 @@
         <div class="win-bar"><span class="path">~/<b>amaze-labs</b></span><span class="live" hidden>live</span></div>
         <div class="term-body">
           <!-- Static fallback: project and status. maze.js fills in each public repo's
-               latest release from the GitHub API; the order is the projects' below. -->
+               latest release from the GitHub API. Here, in the tree and in the rows below the
+               order is by GitHub stars: maze.js sorts again if the counts have changed. -->
           <div class="versions" role="table" aria-label="Projects and their latest release">
             <div class="vrow vhead" role="row"><span role="columnheader">project</span><span role="columnheader">latest</span><span role="columnheader">released</span></div>
             <div class="vrow" role="row" data-repo="IPMaze"><a role="cell" href="#ipmaze">ipmaze/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
             <div class="vrow" role="row" data-repo="MazeDNS"><a role="cell" href="#mazedns">mazedns/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
             <div class="vrow" role="row" data-repo="MazeRegistryUI"><a role="cell" href="#mazeregistryui">mazeregistryui/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
             <div class="vrow" role="row" data-repo="MazeCD"><a role="cell" href="#mazecd">mazecd/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
-            <div class="vrow" role="row" data-repo="MazeKC"><a role="cell" href="#mazekc">mazekc/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
             <div class="vrow" role="row" data-repo="MazeID"><a role="cell" href="#mazeid">mazeid/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
+            <div class="vrow" role="row" data-repo="MazeKC"><a role="cell" href="#mazekc">mazekc/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
             <div class="vrow" role="row" data-repo="MazeAlert"><a role="cell" href="#mazealert">mazealert/</a><span role="cell" class="ver soon">soon</span><span role="cell" class="when">private for now</span></div>
             <div class="vrow" role="row" data-repo="MazeAMT"><a role="cell" href="#mazeamt">mazeamt/</a><span role="cell" class="ver soon">soon</span><span role="cell" class="when">private for now</span></div>
           </div>
@@ -91,8 +92,8 @@
           <li><a href="#mazedns"><img width="22" height="22" src="img/logo-mazedns.svg" alt=""><span class="n">mazedns/</span><span class="dot ok" title="available">●</span></a></li>
           <li><a href="#mazeregistryui"><img width="22" height="22" src="img/logo-mazeregistryui.svg" alt=""><span class="n">mazeregistryui/</span><span class="dot ok" title="available">●</span></a></li>
           <li><a href="#mazecd"><img width="22" height="22" src="img/logo-mazecd.svg" alt=""><span class="n">mazecd/</span><span class="dot ok" title="available">●</span></a></li>
-          <li><a href="#mazekc"><img width="22" height="22" src="img/logo-mazekc.svg" alt=""><span class="n">mazekc/</span><span class="dot ok" title="available">●</span></a></li>
           <li><a href="#mazeid"><img width="22" height="22" src="img/logo-mazeid.svg" alt=""><span class="n">mazeid/</span><span class="dot ok" title="available">●</span></a></li>
+          <li><a href="#mazekc"><img width="22" height="22" src="img/logo-mazekc.svg" alt=""><span class="n">mazekc/</span><span class="dot ok" title="available">●</span></a></li>
           <li><a href="#mazealert"><img width="22" height="22" src="img/logo-mazealert.svg" alt=""><span class="n">mazealert/</span><span class="dot soon" title="coming soon">●</span></a></li>
           <li><a href="#mazeamt"><img width="22" height="22" src="img/logo-mazeamt.svg" alt=""><span class="n">mazeamt/</span><span class="dot soon" title="coming soon">●</span></a></li>
         </ul>
@@ -132,7 +133,7 @@
         </article>
 
         <article class="row" id="mazedns">
-          <div class="meta"><span>02 · ~/amaze-labs/<b>mazedns</b></span><span class="status ok">● available</span></div>
+          <div class="meta"><span><span class="num">02</span> · ~/amaze-labs/<b>mazedns</b></span><span class="status ok">● available</span></div>
           <h3><img class="logo" width="34" height="34" src="img/logo-mazedns.svg" alt="">MazeDNS</h3>
           <p class="pitch">A filtering DNS resolver in the spirit of Pi-hole and AdGuard Home, built for more than one site.</p>
           <ul class="points">
@@ -146,7 +147,7 @@
         </article>
 
         <article class="row" id="mazeregistryui">
-          <div class="meta"><span>03 · ~/amaze-labs/<b>mazeregistryui</b></span><span class="status ok">● available</span></div>
+          <div class="meta"><span><span class="num">03</span> · ~/amaze-labs/<b>mazeregistryui</b></span><span class="status ok">● available</span></div>
           <h3><img class="logo" width="34" height="34" src="img/logo-mazeregistryui.svg" alt="">MazeRegistryUI</h3>
           <p class="pitch">A server-rendered web UI for your OCI and Docker registries, light enough for a phone.</p>
           <ul class="points">
@@ -160,7 +161,7 @@
         </article>
 
         <article class="row" id="mazecd">
-          <div class="meta"><span>04 · ~/amaze-labs/<b>mazecd</b></span><span class="status ok">● available</span></div>
+          <div class="meta"><span><span class="num">04</span> · ~/amaze-labs/<b>mazecd</b></span><span class="status ok">● available</span></div>
           <h3><img class="logo" width="34" height="34" src="img/logo-mazecd.svg" alt="">MazeCD</h3>
           <p class="pitch">A mobile-first PWA that watches all your Argo CD instances from one screen.</p>
           <ul class="points">
@@ -173,22 +174,8 @@
           <div class="shot"><img class="when-light" width="1280" height="800" src="img/mazecd-light.png" alt="MazeCD on three phones: application list, resource tree and diff from Git" loading="lazy"><img class="when-dark" width="1280" height="800" src="img/mazecd-dark.png" alt="MazeCD on three phones: application list, resource tree and diff from Git" loading="lazy"></div>
         </article>
 
-        <article class="row" id="mazekc">
-          <div class="meta"><span>05 · ~/amaze-labs/<b>mazekc</b></span><span class="status ok">● available</span></div>
-          <h3><img class="logo" width="34" height="34" src="img/logo-mazekc.svg" alt="">MazeKC</h3>
-          <p class="pitch">A mobile-first PWA that watches all your Kubernetes clusters from one screen, read-only by design.</p>
-          <ul class="points">
-            <li>Every cluster in one list, worst first</li>
-            <li>Every pod as a square, by node or namespace</li>
-            <li>Any resource, CRDs too: YAML, events, logs</li>
-            <li>Kubeconfigs and Secret values stay on the server</li>
-          </ul>
-          <div class="links"><a class="btn primary" href="https://github.com/amaze-labs/MazeKC#quick-start" target="_blank" rel="noopener">get started</a><a class="btn" href="https://github.com/amaze-labs/MazeKC" target="_blank" rel="noopener">github</a></div>
-          <div class="shot"><img class="when-light" width="1280" height="800" src="img/mazekc-light.png" alt="MazeKC on three phones: the clusters worst first, every pod as a square grouped by node, and a pod killed for running out of memory" loading="lazy"><img class="when-dark" width="1280" height="800" src="img/mazekc-dark.png" alt="MazeKC on three phones: the clusters worst first, every pod as a square grouped by node, and a pod killed for running out of memory" loading="lazy"></div>
-        </article>
-
         <article class="row" id="mazeid">
-          <div class="meta"><span>06 · ~/amaze-labs/<b>mazeid</b></span><span class="status ok">● available</span></div>
+          <div class="meta"><span><span class="num">05</span> · ~/amaze-labs/<b>mazeid</b></span><span class="status ok">● available</span></div>
           <h3><img class="logo" width="34" height="34" src="img/logo-mazeid.svg" alt="">MazeID</h3>
           <p class="pitch">A Wi-Fi access portal: every device joins with its own certificate instead of a shared password.</p>
           <ul class="points">
@@ -201,8 +188,22 @@
           <div class="shot"><img class="when-light" width="1280" height="800" src="img/mazeid-light.png" alt="MazeID authentications: Wi-Fi sign-ins over the last 24 hours, with the success rate, a warning about a spike of rejections, and accepted and rejected sign-ins per hour" loading="lazy"><img class="when-dark" width="1280" height="800" src="img/mazeid-dark.png" alt="MazeID authentications: Wi-Fi sign-ins over the last 24 hours, with the success rate, a warning about a spike of rejections, and accepted and rejected sign-ins per hour" loading="lazy"></div>
         </article>
 
+        <article class="row" id="mazekc">
+          <div class="meta"><span><span class="num">06</span> · ~/amaze-labs/<b>mazekc</b></span><span class="status ok">● available</span></div>
+          <h3><img class="logo" width="34" height="34" src="img/logo-mazekc.svg" alt="">MazeKC</h3>
+          <p class="pitch">A mobile-first PWA that watches all your Kubernetes clusters from one screen, read-only by design.</p>
+          <ul class="points">
+            <li>Every cluster in one list, worst first</li>
+            <li>Every pod as a square, by node or namespace</li>
+            <li>Any resource, CRDs too: YAML, events, logs</li>
+            <li>Kubeconfigs and Secret values stay on the server</li>
+          </ul>
+          <div class="links"><a class="btn primary" href="https://github.com/amaze-labs/MazeKC#quick-start" target="_blank" rel="noopener">get started</a><a class="btn" href="https://github.com/amaze-labs/MazeKC" target="_blank" rel="noopener">github</a></div>
+          <div class="shot"><img class="when-light" width="1280" height="800" src="img/mazekc-light.png" alt="MazeKC on three phones: the clusters worst first, every pod as a square grouped by node, and a pod killed for running out of memory" loading="lazy"><img class="when-dark" width="1280" height="800" src="img/mazekc-dark.png" alt="MazeKC on three phones: the clusters worst first, every pod as a square grouped by node, and a pod killed for running out of memory" loading="lazy"></div>
+        </article>
+
         <article class="row" id="mazealert">
-          <div class="meta"><span>07 · ~/amaze-labs/<b>mazealert</b></span><span class="status soon">● coming soon</span></div>
+          <div class="meta"><span><span class="num">07</span> · ~/amaze-labs/<b>mazealert</b></span><span class="status soon">● coming soon</span></div>
           <h3><img class="logo" width="34" height="34" src="img/logo-mazealert.svg" alt="">MazeAlert</h3>
           <p class="pitch">An alert manager with an on-call agent: Claude Code investigates each alert and proposes a fix, you approve it from your phone.</p>
           <ul class="points">
@@ -216,7 +217,7 @@
         </article>
 
         <article class="row" id="mazeamt">
-          <div class="meta"><span>08 · ~/amaze-labs/<b>mazeamt</b></span><span class="status soon">● coming soon</span></div>
+          <div class="meta"><span><span class="num">08</span> · ~/amaze-labs/<b>mazeamt</b></span><span class="status soon">● coming soon</span></div>
           <h3><img class="logo" width="34" height="34" src="img/logo-mazeamt.svg" alt="">MazeAMT</h3>
           <p class="pitch">A web UI for out-of-band management of Intel AMT (vPro) PCs, remote desktop included.</p>
           <ul class="points">
@@ -297,6 +298,6 @@
     </div>
   </footer>
 </div>
-<script src="maze.js?v=stale1"></script>
+<script src="maze.js?v=stars1"></script>
 </body>
 </html>
