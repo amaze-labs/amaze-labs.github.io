@@ -188,6 +188,18 @@ h2::before { content: "## "; color: var(--accent); }
 /* the screenshot sits beside the title and text, at its own 16:10 shape (never cropped) */
 .row .shot { grid-column: 2; grid-row: 2 / span 4; align-self: start; aspect-ratio: 16 / 10; }
 .row .shot img { position: absolute; inset: 0; }
+/* MazeDesk: a comparison where the others have their screenshot */
+.row .vs { grid-column: 2; grid-row: 2 / span 4; align-self: start; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); overflow: hidden; }
+.vs table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.45; }
+.vs caption { padding: 9px 14px; text-align: left; font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); background: var(--bar); border-bottom: 1px solid var(--line); }
+.vs th, .vs td { padding: 9px 14px; text-align: left; vertical-align: top; }
+.vs th { font-family: var(--f-mono); font-size: 11.5px; font-weight: 500; line-height: 1.65; }
+.vs thead th { color: var(--ink); font-weight: 700; }
+.vs thead th:nth-child(2) { color: var(--accent); }
+.vs tbody tr { border-top: 1px solid var(--line); }
+.vs tbody th { color: var(--muted); white-space: nowrap; }
+.vs tbody td { width: 42%; }
+.vs tbody td:last-child { color: var(--muted); }
 /* flagship: wide screenshot, text in two columns under it */
 .row.flag { grid-template-columns: 1fr; }
 .row.flag h3 { font-size: 44px; }
@@ -292,7 +304,8 @@ footer { padding-top: 16px; font-family: var(--f-mono); font-size: 12.5px; color
 }
 @media (max-width: 720px) {
   .row { grid-template-columns: 1fr; }
-  .row .shot { grid-column: 1; grid-row: auto; }
+  .row .shot, .row .vs { grid-column: 1; grid-row: auto; }
+  .vs th, .vs td { padding-inline: 10px; }
   .flag-body { grid-template-columns: 1fr; gap: 14px; }
   .row.flag h3 { font-size: 34px; }
   .principles { grid-template-columns: 1fr; }
