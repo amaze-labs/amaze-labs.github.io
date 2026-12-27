@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Maze Labs</title>
-<meta name="description" content="Self-hosted tools for homelabs and small networks: IP address management, DNS filtering, container registries, Argo CD and Kubernetes on your phone, Wi-Fi with a certificate per device, alerts handled by an AI agent you approve, and Intel AMT out-of-band access.">
+<meta name="description" content="Self-hosted tools for homelabs and small networks: IP address management, DNS filtering, container registries, Argo CD and Kubernetes on your phone, Wi-Fi with a certificate per device, alerts handled by an AI agent you approve, Intel AMT out-of-band access, and remote desktop with game streaming.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Maze Labs">
 <meta property="og:description" content="Self-hosted tools for homelabs, from two people who run one.">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@87.5,400;87.5,500;87.5,700;87.5,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=stars1">
+<link rel="stylesheet" href="styles.css?v=desk1">
 <script>
   // Before first paint, so a stored choice never flashes the other theme.
   try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -65,6 +65,7 @@
             <div class="vrow" role="row" data-repo="MazeKC"><a role="cell" href="#mazekc">mazekc/</a><span role="cell" class="ver ok">available</span><span role="cell" class="when"></span></div>
             <div class="vrow" role="row" data-repo="MazeAlert"><a role="cell" href="#mazealert">mazealert/</a><span role="cell" class="ver soon">soon</span><span role="cell" class="when">private for now</span></div>
             <div class="vrow" role="row" data-repo="MazeAMT"><a role="cell" href="#mazeamt">mazeamt/</a><span role="cell" class="ver soon">soon</span><span role="cell" class="when">private for now</span></div>
+            <div class="vrow" role="row" data-repo="MazeDesk"><a role="cell" href="#mazedesk">mazedesk/</a><span role="cell" class="ver soon">soon</span><span role="cell" class="when">private for now</span></div>
           </div>
         </div>
       </div>
@@ -81,7 +82,7 @@
   <section id="projects">
     <div class="sec-head">
       <h2>projects</h2>
-      <p>6 available · 2 coming soon</p>
+      <p>6 available · 3 coming soon</p>
     </div>
 
     <div class="split">
@@ -96,6 +97,7 @@
           <li><a href="#mazekc"><img width="22" height="22" src="img/logo-mazekc.svg" alt=""><span class="n">mazekc/</span><span class="dot ok" title="available">●</span></a></li>
           <li><a href="#mazealert"><img width="22" height="22" src="img/logo-mazealert.svg" alt=""><span class="n">mazealert/</span><span class="dot soon" title="coming soon">●</span></a></li>
           <li><a href="#mazeamt"><img width="22" height="22" src="img/logo-mazeamt.svg" alt=""><span class="n">mazeamt/</span><span class="dot soon" title="coming soon">●</span></a></li>
+          <li><a href="#mazedesk"><img width="22" height="22" src="img/logo-mazedesk.svg" alt=""><span class="n">mazedesk/</span><span class="dot soon" title="coming soon">●</span></a></li>
         </ul>
         <div class="tree-legend"><span><span class="ok">●</span> available</span><span><span class="soon">●</span> coming soon</span></div>
       </nav>
@@ -228,6 +230,33 @@
           </ul>
           <div class="links"><span class="none">// source not public yet</span></div>
           <div class="shot"><img class="when-light" width="1280" height="800" src="img/mazeamt-light.png" alt="MazeAMT fleet: every vPro machine as its asset label, with power state, host and AMT version" loading="lazy"><img class="when-dark" width="1280" height="800" src="img/mazeamt-dark.png" alt="MazeAMT fleet: every vPro machine as its asset label, with power state, host and AMT version" loading="lazy"></div>
+        </article>
+
+        <article class="row" id="mazedesk">
+          <div class="meta"><span><span class="num">09</span> · ~/amaze-labs/<b>mazedesk</b></span><span class="status soon">● coming soon</span></div>
+          <h3><img class="logo" width="34" height="34" src="img/logo-mazedesk.svg" alt="">MazeDesk</h3>
+          <p class="pitch">Remote desktop and game streaming from your own PCs: sign in, pick a PC, and play or work in the browser.</p>
+          <ul class="points">
+            <li>One manager for every PC, with rules for who may use which</li>
+            <li>Picture and input go straight to the PC, encrypted</li>
+            <li>Sound, gamepads and clipboard</li>
+            <li>Turns on a sleeping PC when you connect</li>
+          </ul>
+          <div class="links"><span class="none">// source not public yet</span></div>
+          <div class="vs">
+            <table>
+              <caption>How it compares with Sunshine, the host, and Moonlight, its client</caption>
+              <thead><tr><td></td><th scope="col">MazeDesk</th><th scope="col">Sunshine + Moonlight</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">sign-in</th><td>SSO or its own accounts, no pairing</td><td>a PIN to pair each device with each PC</td></tr>
+                <tr><th scope="row">setup</th><td>one manager for all the PCs</td><td>a web page on each PC</td></tr>
+                <tr><th scope="row">play from</th><td>the browser or a Mac app; iPhone, iPad and Apple TV apps in the works</td><td>apps for Windows, macOS, Linux, Android, iOS, Apple TV and more</td></tr>
+                <tr><th scope="row">host</th><td>Windows 11 with an NVIDIA card</td><td>Windows, Linux, macOS and FreeBSD; NVIDIA, AMD and Intel</td></tr>
+                <tr><th scope="row">HDR</th><td>not yet</td><td>yes</td></tr>
+                <tr><th scope="row">today</th><td>young, not released yet</td><td>established, ready to use</td></tr>
+              </tbody>
+            </table>
+          </div>
         </article>
       </div>
     </div>
